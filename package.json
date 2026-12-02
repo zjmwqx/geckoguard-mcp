@@ -1,0 +1,27 @@
+{
+  "name": "geckoguard-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Grounded Solana token due diligence and pre-swap safety over MCP",
+  "workspaces": ["packages/*", "apps/*"],
+  "bin": { "geckoguard-mcp": "./bin/geckoguard-mcp.js" },
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "build:server": "tsc -b packages/core packages/mcp-server apps/api",
+    "build": "npm run build:server && npm run build -w @geckoguard/web",
+    "dev:api": "npm run build:server && node --watch apps/api/dist/main.js",
+    "dev:web": "npm run dev -w @geckoguard/web",
+    "start": "node apps/api/dist/main.js",
+    "mcp": "node bin/geckoguard-mcp.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.0",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.1.4",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+tasks/
+*.log
+coverage/
+data/*.jsonl
+.npm-cache/
+*.tsbuildinfo

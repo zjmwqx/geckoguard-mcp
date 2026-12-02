@@ -1,0 +1,12 @@
+{
+  "name": "@geckoguard/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./dist/index.js",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4",
+    "zod": "^4.1.0"
+  }
+}
+
